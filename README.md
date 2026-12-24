@@ -4,33 +4,7 @@ A multi-agent AI research pipeline built with **LangChain**, **OpenAI (`gpt-4o-m
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    U["User (Topic)"] --> UI["Entry Point<br/>app.py (Streamlit) / pipeline.py (CLI)"]
-
-    subgraph Pipeline["4-Stage Sequential Pipeline (agents.py)"]
-        direction TB
-        S["1. Search Agent<br/>gpt-4o-mini"]
-        R["2. Reader Agent<br/>gpt-4o-mini"]
-        W["3. Writer Chain<br/>Prompt → LLM → Parser"]
-        C["4. Critic Chain<br/>Prompt → LLM → Parser"]
-    end
-
-    subgraph Tools["External Tools (tools.py)"]
-        T["web_search<br/>Tavily API (top 5)"]
-        B["scrape_url<br/>requests + BeautifulSoup"]
-    end
-
-    UI --> S
-    S <--> T
-    S -->|"Search results"| R
-    R <--> B
-    S -->|"Search results"| W
-    R -->|"Scraped content"| W
-    W -->|"Draft report"| C
-    W --> O["Final Report (.md)"]
-    C --> F["Score & Critique"]
-```
+![ResearchMind Architecture](./architecture.svg)
 
 ## How It Works
 
@@ -47,6 +21,7 @@ ResearchMind/
 ├── pipeline.py         # CLI entry point (run_research_pipeline)
 ├── agents.py           # LLM setup, Search/Reader agents, Writer/Critic chains
 ├── tools.py            # Tavily web_search and BeautifulSoup scrape_url tools
+├── architecture.svg    # Pipeline architecture diagram
 ├── requirements.txt    # Python dependencies
 ├── .env.example        # Required API key template
 └── .gitignore          # Excludes .env from git
